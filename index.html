@@ -33,7 +33,7 @@
     body {
       margin: 0;
       padding-left: 1em;
-      padding-bottom: 1em;
+      padding-bottom: 3em;
       max-width: calc(80ch + 1em);
       word-break: break-all;
       font-family: 'Lucida Console', Monaco, monospace;
@@ -59,6 +59,36 @@
       display: inline;
     }
 
+    footer {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 0.5em 1em 1em;
+      background-color: inherit;
+    }
+
+    footer::before {
+      content: '.';
+    }
+
+    footer,
+    footer a {
+      color: #949494;
+    }
+
+    .legal {
+      display: none;
+      font: inherit;
+      text-transform: uppercase;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    .legal:target {
+      display: block;
+    }
+
     #input {
       display: inline;
       outline: none;
@@ -78,6 +108,11 @@
         background-color: black;
         color: white;
       }
+
+      footer,
+      footer a {
+        color: #626262;
+      }
     }
   </style>
 
@@ -89,6 +124,68 @@
     <noscript>This adventure requires JavaScript! Please turn it on in your browser settings and reload the page.</noscript>
 
     <span id="prompt">&gt;</span><span id="input" contenteditable="true" autocapitalize="off" spellcheck="false"></span>
+
+    <footer><a href="#imprint">imprint</a>,<a href="#privacy">privacy</a></footer>
+
+    <pre id="imprint" class="legal">Angaben gemäß §&nbsp;5 DDG
+
+Betreiber der Webseite
+
+Xyzzy GmbH
+Lise-Meitner-Str. 5
+D-52428 Jülich
+
+Telefon: +49 170 2053836
+E-Mail: <a href="mailto:office@xyzzy.gmbh">office@xyzzy.gmbh</a>
+Website: <a href="https://xyzzy.gmbh" rel="noreferrer noopener" target="_blank">https://xyzzy.gmbh</a>
+
+Vertretungsberechtigter Geschäftsführer
+
+Dr. Yury V. Zaytsev
+
+Registergerichtseintrag
+
+Amtsgericht Köln, HRB 108537
+
+Umsatzsteuer-Identifikationsnummer (USt-IdNr.)
+
+Nicht erteilt
+
+Wirtschafts-Identifikationsnummer (W-IdNr.)
+
+Noch nicht zugeteilt</pre>
+
+    <pre id="privacy" class="legal">Datenschutzerklärung
+
+Der Schutz Ihrer persönlichen Daten bei der Xyzzy GmbH wird sogar
+ernster als vom Gesetzgeber selbst genommen, indem von uns auf unserer
+Website gar keine personenbezogenen Daten verarbeitet werden.  Die
+verantwortliche Stelle für die Datenverarbeitung entnehmen Sie unserem
+Impressum.
+
+Wir verwenden keine Cookies, speichern und werten keine Informationen
+über Seiten-Aufrufe aus und erfassen sonst keine weiteren Daten über
+unsere Besucher.  Der Datenaustausch mit unserem Server ist mittels
+TLS verschlüsselt, was die übertragenen Daten für Dritte nicht
+mitlesbar macht.
+
+Diese Website wird auf Servern von GitHub, Inc., 88 Colin P. Kelly Jr.
+St., San Francisco, CA 94107, USA gehostet.  GitHub verarbeitet dabei
+Ihre IP-Adresse in Server-Logs zu Sicherheitszwecken; ohne sie lässt
+sich die Website technisch nicht aufrufen.  Rechtsgrundlage ist Art. 6
+Abs. 1 lit. f DSGVO (sicherer Betrieb der Website), die Übermittlung
+in die USA erfolgt auf Grundlage des EU-U.S. Data Privacy Framework.
+Beachten Sie daher, auch zur Speicherdauer, die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer noopener" target="_blank">GitHub Privacy Policy</a>.
+
+Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben nur
+zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und
+löschen sie, sobald diese erledigt ist und keine gesetzlichen
+Aufbewahrungspflichten entgegenstehen.
+
+Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschrän-
+kung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15
+bis 21 DSGVO) sowie auf Beschwerde bei einer Aufsichtsbehörde (Art. 77
+DSGVO), etwa der LDI NRW.</pre>
   </body>
 
   <script>
@@ -96,24 +193,9 @@
 
     const Company = {
       name: 'Xyzzy GmbH',
-      get address() {
-        return `
-    ${this.name}
-    Lise-Meitner-Str. 5
-    D-52428 Jülich
-    `;
-      },
-      phone: '+49 170 2053836',
       domain: 'xyzzy.gmbh',
-      get email() {
-        return `office@${this.domain}`;
-      },
-      get website() {
-        return `https://${this.domain}`;
-      },
-      owner: 'Dr. Yury V. Zaytsev',
-      registration: 'Amtsgericht Köln unter der Nummer HR B 108537',
-      vatin: 'Befreit gemäß § 4 UStG'
+      email: 'office@xyzzy.gmbh',
+      owner: 'Dr. Yury V. Zaytsev'
     };
 
     if (window.location.domain === `www.${Company.domain}`) {
@@ -141,46 +223,8 @@
       TEXT_XYZZY: `
     ${Company.name} was founded in 2021 by ${Company.owner} as a private
     investment vehicle.  Contact <a href='mailto:${Company.email}'>${protectEmail(Company.email)}</a> for any inquiries.`,
-      TEXT_IMPRINT: `
-    Angaben gemäß §&nbsp;5 TMG
-
-    Betreiber der Webseite
-
-    ${Company.address.trim()}
-
-    Telefon: ${Company.phone}
-    E-Mail: <a href='mailto:${Company.email}'>${Company.email}</a>
-    Website: <a href='${Company.website}' rel="noreferrer noopener" target="_blank">${Company.website}</a>
-
-    Vertretungsberechtigt
-
-    ${Company.owner}
-
-    Registergerichtseintrag
-
-    ${Company.registration}
-
-    Umsatzsteuer-Identifikationsnummer
-
-    ${Company.vatin}`,
-      TEXT_PRIVACY: `
-    Datenschutzerklärung
-
-    Der Schutz Ihrer persönlichen Daten bei ${Company.name} wird sogar
-    ernster als vom Gesetzgeber selbst genommen, indem auf unserer Website
-    gar keine personenbezogenen Daten verarbeitet werden.  Die verantwort-
-    liche Stelle für die Datenverarbeitung entnehmen Sie aus unserem
-    Impressum.
-
-    Wir verwenden keine Cookies, speichern und werten keine Informationen
-    über Seiten-Aufrufe aus, und erfassen sonst keine weiteren Daten über
-    unsere Besucher.  Der Datenaustausch mit unserem Server ist mittels
-    TLS verschlüsselt, was die übertragenen Daten für Dritte nicht
-    mitlesbar macht.
-
-    Diese Website wird auf Servern von Github Inc., 88 Colin P Kelly Jr
-    St, San Francisco, CA 94107, USA gehostet. Beachten Sie daher auch die
-    <a href='https://docs.github.com/en/github/site-policy/github-privacy-statement' rel="noreferrer noopener" target="_blank">GitHub Privacy Policy</a>.`,
+      TEXT_IMPRINT: document.getElementById('imprint').innerHTML,
+      TEXT_PRIVACY: document.getElementById('privacy').innerHTML,
       TEXT_HELP: `
     If you want to end your adventure early, say "quit".  To print some
     German legalese, say "imprint".  Finally, to waste even more paper,
@@ -194,6 +238,9 @@
       SAY_NOTHING: 'Nothing happens.',
       SAY_OK: 'Ok'
     };
+
+    document.getElementById('imprint').remove();
+    document.getElementById('privacy').remove();
 
     const Ranks = [
       'You are obviously a rank amateur.  Better luck next time.',
@@ -309,6 +356,10 @@
           return this.reactToXyzzy();
         }
 
+        if (command === 'imprint' || command === 'privacy') {
+          return this.reactToQuery(command);
+        }
+
         if (this.question !== '') {
           return this.reactToAnswer(command);
         } else {
@@ -365,6 +416,14 @@
       window.scrollTo(0, document.body.scrollHeight);
     };
 
+    document.querySelectorAll('footer a').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        handleCommand(link.textContent);
+        focusInput();
+      });
+    });
+
     inputElement.addEventListener('input', () => {
       if (inputElement.childElementCount < 1) return;
 
@@ -392,6 +451,10 @@
     answer.className = ClassNames.ANSWER;
     answer.textContent = `${Content.TEXT_WELCOME}  ${Content.QUESTION_INSTRUCTIONS}`;
     historyElement.appendChild(answer);
+
+    if (window.location.hash === '#imprint' || window.location.hash === '#privacy') {
+      handleCommand(window.location.hash.slice(1));
+    }
 
     focusInput();
   </script>
